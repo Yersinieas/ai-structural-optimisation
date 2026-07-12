@@ -14,10 +14,18 @@ A phased plan for applying ML to mechanical/aerospace engineering problems.
 - Compare surrogate predictions vs. ground-truth simulation on held-out cases
 - Explore active learning / sampling strategies to reduce required simulation runs
 
-## Phase 3 — Physics-informed neural networks (PINNs)
+## Phase 3 — Physics-informed neural networks (PINNs) ✅ (canonical example done)
 - Incorporate governing equations (PDE residuals) directly into the loss function
 - Apply to a canonical problem (e.g. beam bending, heat conduction) before
   scaling to the actual FYP structure of interest
+- Done: `notebooks/02_pinn_beam_bending.ipynb` — cantilever beam under uniform
+  load, solved via PINN, validated against the analytical Euler-Bernoulli
+  solution (~0.08% tip deflection error)
+- Key lesson learned: nondimensionalize the governing equation before
+  training (raw physical constants like E ~ 1e10 cause unstable training) —
+  see `src/utils/pinn_utils.py` for the reusable derivative helper
+- Next: extend to non-uniform loads, variable cross-section, or a real
+  structure from the FYP scope
 
 ## Phase 4 — Topology optimization
 - Explore ML-accelerated topology optimization (replacing or speeding up
